@@ -7,6 +7,54 @@
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![License](https://img.shields.io/badge/License-TBD-lightgrey)](#license)
 
+---
+
+## 🎯 Project Goals, Audience & Features / Mục tiêu, Đối tượng & Tính năng
+
+### 🇺🇸 English Version
+
+#### 1. Purpose & Goals
+The **Integrated Home Safety System V2** is a production-style IoT platform designed to unify smart lock security and home hazard monitoring. By combining physical microcontrollers, cloud APIs, and a modern web dashboard, it creates a secure, single-pane interface for complete home protection.
+
+#### 2. Key Problems Solved & Target Audience
+*   **For Homeowners & Residents (Security & Peace of Mind):**
+    *   *Problem:* Scattered, uncoordinated smart home devices (separate apps for locks, fire alarms, and gas sensors) causing delayed responses to emergencies.
+    *   *Solution:* A unified platform that reads real-time environmental sensors (gas, motion, temp) and matches them with lock status. Critical operations use step-up authentication (`X-Verification-Token`) to prevent unauthorized entries.
+*   **For System Administrators (Management & Audit):**
+    *   *Problem:* Difficulties in enrolling fingerprints, tracking member logs, and analyzing safety history.
+    *   *Solution:* Remote fingerprint enrollment with automatic slot mapping via Blynk Cloud, detailed audit logs (exportable as CSV), and interactive **Three.js** 3D home visualizations.
+
+#### 3. Core Features
+*   **Centralized Telemetry Ingestion:** Real-time collection of MQ2 (gas/smoke), LDR (light), and PIR (motion) sensor data from ESP32.
+*   **Multi-Role Access Control:** JWT-based RBAC (`ADMIN`, `MEMBER`, `VIEWER`) coupled with step-up verification.
+*   **Biometric Management:** Remote fingerprint slot enrollment, naming, and deletion.
+*   **Realtime Alarm Pipeline:** Instant alerts for `GAS_LEAK`, `INTRUDER_ALERT`, and `FIRE_ALARM` pushed via WebSockets (STOMP/SockJS).
+*   **3D House Interactive UI:** Visualizes sensor triggers and lock status in a 3D Three.js house map.
+
+---
+
+### 🇻🇳 Bản tiếng Việt
+
+#### 1. Mục đích & Mục tiêu dự án
+**Integrated Home Safety System V2** là nền tảng IoT giám sát an toàn nhà thông minh toàn diện, tích hợp trực tiếp giữa phần cứng vi điều khiển, điện toán đám mây và giao diện web. Dự án hướng tới việc tập hợp toàn bộ tính năng kiểm soát cửa ra vào và cảnh báo nguy cơ rò rỉ vào một hệ thống quản lý duy nhất.
+
+#### 2. Vấn đề giải quyết & Đối tượng hướng tới
+*   **Đối với Gia đình & Cư dân (An toàn & Bảo mật):**
+    *   *Vấn đề:* Các thiết bị an ninh trong nhà hoạt động rời rạc (app báo cháy, app camera, app khóa cửa độc lập), dẫn đến chậm trễ khi xử lý sự cố.
+    *   *Giải pháp:* Tích hợp dữ liệu cảm biến (khói, khí gas, nhiệt độ, chuyển động) trực tiếp với trạng thái khóa cửa. Các thao tác nhạy cảm (như mở khóa) bắt buộc phải qua xác thực hai lớp (`X-Verification-Token`) để đảm bảo an toàn tuyệt đối.
+*   **Đối với Quản trị viên (Quản trị & Giám sát):**
+    *   *Vấn đề:* Đăng ký vân tay học viên/thành viên khó khăn, không kiểm soát được nhật ký mở cửa.
+    *   *Giải pháp:* Giao diện đăng ký/xóa vân tay từ xa qua Blynk Cloud tự phân slot, ghi nhận lịch sử mở cửa chi tiết (hỗ trợ xuất file CSV), và dashboard trực quan mô hình nhà 3D.
+
+#### 3. Các tính năng cốt lõi
+*   **Thu thập dữ liệu cảm biến tập trung:** Nhận dữ liệu liên tục từ MQ2 (khói/gas), LDR (ánh sáng), PIR (chuyển động) gửi từ ESP32.
+*   **Xác thực nâng cao 2 lớp:** Phân quyền theo vai trò (`ADMIN`, `MEMBER`, `VIEWER`) đi kèm xác thực lại (re-auth) khi thực hiện hành động bảo mật.
+*   **Quản lý vân tay thông minh:** Cấu hình đăng ký, đặt tên và xóa dấu vân tay từ xa.
+*   **Cảnh báo nguy hiểm realtime:** Đẩy cảnh báo tức thời (`GAS_LEAK`, `FIRE_ALARM`, `INTRUDER_ALERT`) qua WebSocket.
+*   **Mô hình nhà 3D tương tác:** Trực quan hóa trực tiếp vị trí cảnh báo và trạng thái cửa bằng công nghệ Three.js.
+
+---
+
 A full-stack IoT smart lock and home safety platform that combines **ESP32 sensor hardware**, a **Spring Boot backend**, and a **React dashboard** to deliver centralized access control, real-time environmental monitoring, fingerprint management, and intelligent alert workflows — all accessible from a single web interface.
 
 > **Workspace note:**
